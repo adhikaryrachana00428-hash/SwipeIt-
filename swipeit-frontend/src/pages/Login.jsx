@@ -60,7 +60,7 @@ export default function Login() {
       <div className="relative z-10 w-full max-w-md">
         <div className="bg-[#1E293B]/90 backdrop-blur-xl rounded-2xl border border-[#334155] shadow-2xl p-8">
           <h1 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] mb-2">
-            SkillSwap
+            SwipeIt!
           </h1>
           <p className="text-center text-[#94A3B8] text-sm mb-6">
             Find your hackathon match

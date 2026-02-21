@@ -20,7 +20,7 @@ export default function Navbar() {
     <nav className="bg-[#0F1728]/95 backdrop-blur border-b border-[#334155] sticky top-0 z-50">
       <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/match" className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]">
-          SkillSwap
+          SwipeIt!
         </Link>
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
           <Link
