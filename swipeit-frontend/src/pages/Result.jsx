@@ -1,25 +1,61 @@
-import { useMemo } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import CompatibilityCard from "../components/CompatibilityCard";
 
-function Result({ score = 72 }) {
-  const { color, category, warning } = useMemo(() => {
-    if (score >= 80) return { color: "green-500", category: "Excellent Match", warning: "Low risk" };
-    if (score >= 50) return { color: "yellow-400", category: "Potential Match", warning: "Some differences — proceed with communication" };
-    return { color: "red-500", category: "Low Match", warning: "High risk of mismatch — consider other options" };
-  }, [score]);
+export default function Result() {
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const match = state?.match;
+
+  if (!match) {
+    return (
+      <div className="min-h-screen bg-[#0F1728]">
+        <Navbar />
+        <div className="max-w-md mx-auto px-4 py-16 text-center">
+          <p className="text-[#94A3B8] mb-4">No match data. Go back to matches.</p>
+          <button
+            type="button"
+            onClick={() => navigate("/match")}
+            className="px-4 py-2 rounded-xl bg-[#6366F1] text-white font-medium"
+          >
+            Back to matches
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const { score, strengths = [], warnings = [], name } = match;
+
+  const handleConnect = () => {
+    alert(`Connect requested with ${name}. (Demo: backend integration can go here.)`);
+    navigate("/match");
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
-      <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-md text-center">
-        <h2 className="text-2xl font-semibold mb-4">Compatibility Result</h2>
-
-        <div className={`text-6xl font-extrabold mb-4 text-${color}`}>{score}</div>
-
-        <div className="text-lg font-medium mb-2">{category}</div>
-
-        <p className="text-sm text-gray-600">{warning}</p>
+    <div className="min-h-screen bg-[#0F1728]">
+      <Navbar />
+      <div className="max-w-md mx-auto px-4 py-8 flex flex-col items-center">
+        <h1 className="text-xl font-bold text-white mb-1 text-center">
+          Compatibility with {name}
+        </h1>
+        <p className="text-sm text-[#94A3B8] mb-6 text-center">
+          Score and risk warnings below
+        </p>
+        <CompatibilityCard
+          score={score}
+          strengths={strengths}
+          warnings={warnings}
+          onConnect={handleConnect}
+        />
+        <button
+          type="button"
+          onClick={() => navigate("/match")}
+          className="mt-6 text-[#94A3B8] hover:text-white font-medium text-sm"
+        >
+          ← Back to matches
+        </button>
       </div>
     </div>
   );
 }
-
-export default Result;

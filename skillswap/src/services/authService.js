@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
 import { auth } from '../firebase';
 
 export async function signup(email, password) {
@@ -12,5 +12,9 @@ export async function login(email, password) {
 }
 
 export async function getCurrentUser() {
-  return auth.currentUser;
+  return Promise.resolve(auth.currentUser);
+}
+
+export async function signOut() {
+  await firebaseSignOut(auth);
 }
